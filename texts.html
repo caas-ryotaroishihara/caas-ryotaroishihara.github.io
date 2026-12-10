@@ -75,8 +75,19 @@
     <a href="texts.html">texts</a>
   </nav>
 
-  <img class="page-img" src="images/texts.jpg" alt="" style="margin-bottom:0.4rem">
-  <p class="photo-credit">&copy; 2019 Ryotaro Ishihara</p>
+  <img class="page-img" id="texts-img" src="images/texts.jpg" alt="" style="margin-bottom:0.4rem">
+  <p class="photo-credit" id="texts-credit">&copy; 2019 Ryotaro Ishihara</p>
+  <script>
+    (function () {
+      var photos = [
+        { src: 'images/texts.jpg', credit: '\u00A9 2019 Ryotaro Ishihara' },
+        { src: 'images/schedule.jpg', credit: '\u00A9 2021 Ryotaro Ishihara' }
+      ];
+      var pick = photos[Math.floor(Math.random() * photos.length)];
+      document.getElementById('texts-img').src = pick.src;
+      document.getElementById('texts-credit').textContent = pick.credit;
+    })();
+  </script>
 
   <p class="page-label">texts</p>
 
